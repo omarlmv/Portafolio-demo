@@ -16,7 +16,7 @@ public class PercentageBasedRebalancingStrategy implements RebalancingStrategy {
             double targetPct = e.getValue();
             int curQty = currentHoldings.getOrDefault(sym,0);
             double targetVal = totalValue * targetPct;
-            double curVal = curQty * 100.0; // simplificación
+            double curVal = curQty * 100.0;
             double diff = targetVal - curVal;
             int tgtQty = (int)Math.round(targetVal / 100.0);
             RebalancingOperation.OperationType type = diff > TOL ? RebalancingOperation.OperationType.BUY : (diff < -TOL ? RebalancingOperation.OperationType.SELL : RebalancingOperation.OperationType.HOLD);
